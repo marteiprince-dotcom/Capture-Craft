@@ -1,0 +1,960 @@
+# Capture-Craft
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>CAPTURE CAST — Conversations Worth Capturing</title>
+<meta name="description" content="Capture Cast by Capture Craft. Conversations, culture, creativity and stories worth capturing.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090909;
+  --surface: #111111;
+  --white: #f5f5f2;
+  --muted: #999999;
+  --accent: #c8ff36;
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.container {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  height: 86px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4c4c4;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-cta {
+  background: var(--accent);
+  color: #090909 !important;
+  padding: 14px 21px;
+  border-radius: 3px;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #090909 0%, rgba(9,9,9,.94) 43%, rgba(9,9,9,.35) 100%),
+    url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090909, transparent 35%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 110px;
+  max-width: 780px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+
+.eyebrow::before {
+  content: "";
+  height: 2px;
+  width: 30px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(65px, 10vw, 125px);
+  line-height: .88;
+  letter-spacing: -8px;
+  font-weight: 700;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  display: block;
+}
+
+.hero-description {
+  color: #b9b9b9;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 470px;
+  margin: 32px 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 25px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: .3s;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #090909;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: white;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-note {
+  margin-top: 75px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* MARQUEE */
+
+.marquee {
+  background: var(--accent);
+  color: #090909;
+  padding: 19px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 28s linear infinite;
+}
+
+.marquee span {
+  font-family: 'Space Grotesk';
+  font-size: 16px;
+  font-weight: 800;
+  padding: 0 35px;
+  letter-spacing: 2px;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* SECTION GENERAL */
+
+section { padding: 115px 0; }
+
+.section-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Space Grotesk';
+  font-size: clamp(38px, 6vw, 70px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 490px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.2), transparent),
+    url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=85') center/cover;
+  position: relative;
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  background: var(--accent);
+  color: #090909;
+  padding: 12px 17px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-text {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 25px 0;
+}
+
+.about-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.about-bottom strong {
+  font-family: 'Space Grotesk';
+  font-size: 14px;
+}
+
+.about-bottom small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* EPISODES */
+
+.episodes { background: #101010; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 48px;
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.episode-card {
+  border: 1px solid var(--border);
+  background: #151515;
+  transition: .3s;
+}
+
+.episode-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+}
+
+.episode-image {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+}
+
+.episode-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.episode-card:hover img { transform: scale(1.06); }
+
+.episode-number {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--accent);
+  color: #090909;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 8px 11px;
+}
+
+.episode-info { padding: 25px; }
+
+.episode-info small {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.episode-info h3 {
+  font-family: 'Space Grotesk';
+  font-size: 22px;
+  margin: 13px 0;
+}
+
+.episode-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.episode-link {
+  display: inline-block;
+  margin-top: 23px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+/* STATEMENT */
+
+.statement {
+  padding: 140px 0;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.statement h2 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(42px, 8vw, 90px);
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.statement h2 span { color: var(--accent); }
+
+.statement p {
+  max-width: 540px;
+  margin: 25px auto 35px;
+  color: #bdbdbd;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* WHY CAPTURE CAST */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 55px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.value-card {
+  padding: 35px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-height: 220px;
+}
+
+.value-icon {
+  color: var(--accent);
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.value-card h3 {
+  font-family: 'Space Grotesk';
+  font-size: 20px;
+  margin-bottom: 13px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* COLLABORATE */
+
+.collaborate {
+  background: var(--accent);
+  color: #090909;
+}
+
+.collaborate .section-label { color: #333; }
+
+.collaborate .section-title { max-width: 750px; }
+
+.collaborate p {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 24px 0 30px;
+  color: #353535;
+}
+
+.collaborate .btn {
+  background: #090909;
+  color: white;
+  border-color: #090909;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 75px 0 25px;
+  background: #070707;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 45px;
+  padding-bottom: 55px;
+}
+
+.footer-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 330px;
+  margin-top: 20px;
+}
+
+.footer-links h4 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.footer-links a {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 13px;
+  transition: .3s;
+}
+
+.footer-links a:hover { color: var(--accent); }
+
+.footer-bottom {
+  padding-top: 23px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #777;
+  font-size: 11px;
+}
+
+.footer-bottom span { color: var(--accent); }
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 86px;
+    left: 0;
+    width: 100%;
+    background: #101010;
+    padding: 30px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active { display: flex; }
+
+  .menu-btn { display: block; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .about-image { min-height: 380px; }
+
+  .episode-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-top { flex-wrap: wrap; }
+}
+
+@media(max-width:560px) {
+  section { padding: 80px 0; }
+
+  .hero { min-height: 730px; }
+
+  .hero h1 {
+    font-size: 68px;
+    letter-spacing: -5px;
+  }
+
+  .hero-description { font-size: 14px; }
+
+  .hero-note { margin-top: 55px; }
+
+  .episode-grid,
+  .values-grid { grid-template-columns: 1fr; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statement h2 { letter-spacing: -3px; }
+
+  .footer-top { flex-direction: column; }
+
+  .footer-bottom { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">CAPTURE<span>CAST.</span></a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#values">Our Space</a>
+        <a href="#contact" class="nav-cta">Let's Connect ↗</a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">A Capture Craft Production</div>
+
+      <h1>
+        STORIES.
+        <span>VOICES.</span>
+        PERSPECTIVES.
+      </h1>
+
+      <p class="hero-description">
+        Not just another conversation. A space for bold ideas,
+        unexpected perspectives and stories that deserve to be heard.
+        Welcome to Capture Cast.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#episodes" class="btn btn-primary">Explore the Cast ↗</a>
+        <a href="#about" class="btn btn-outline">Discover Our Story</a>
+      </div>
+
+      <div class="hero-note">
+        CULTURE · CONVERSATION · CREATIVITY · COMMUNITY
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MOVING TEXT -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>CONVERSATIONS THAT MATTER ✳</span>
+    <span>IDEAS WITHOUT LIMITS ✳</span>
+    <span>EVERY VOICE HAS A STORY ✳</span>
+    <span>CONVERSATIONS THAT MATTER ✳</span>
+    <span>IDEAS WITHOUT LIMITS ✳</span>
+    <span>EVERY VOICE HAS A STORY ✳</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-image">
+        <div class="image-tag">BEHIND THE MIC.</div>
+      </div>
+
+      <div>
+        <div class="section-label">01 / WHO WE ARE</div>
+
+        <h2 class="section-title">
+          A DIFFERENT<br>
+          KIND OF<br>
+          <span style="color:var(--accent)">CONVERSATION.</span>
+        </h2>
+
+        <p class="about-text">
+          Capture Cast is a creative media platform built around
+          conversations, culture, entertainment and the ideas
+          shaping our generation.
+
+          <br><br>
+
+          We bring people together, ask questions, challenge
+          perspectives and create room for authentic expression.
+          Every conversation is an opportunity to capture something
+          meaningful.
+        </p>
+
+        <div class="about-bottom">
+          <div>
+            <strong>CAPTURE CAST</strong>
+            <small>The voice of the conversation.</small>
+          </div>
+          <div>
+            <strong>CAPTURE CRAFT</strong>
+            <small>The creative force behind it.</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+
+<section class="episodes" id="episodes">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <div class="section-label">02 / THE CONTENT</div>
+        <h2 class="section-title">THE LATEST<br>CONVERSATIONS.</h2>
+        <p class="section-intro">
+          Every episode has a story. Explore conversations,
+          interviews and perspectives from Capture Cast.
+        </p>
+      </div>
+    </div>
+
+    <div class="episode-grid">
+
+      <article class="episode-card">
+        <div class="episode-image">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=85" alt="Podcast microphone">
+          <span class="episode-number">01</span>
+        </div>
+        <div class="episode-info">
+          <small>Conversations</small>
+          <h3>Beyond the Surface</h3>
+          <p>Going beyond first impressions and discovering the stories behind people.</p>
+          <a href="#contact" class="episode-link">COMING SOON ↗</a>
+        </div>
+      </article>
+
+      <article class="episode-card">
+        <div class="episode-image">
+          <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=85" alt="Live music event">
+          <span class="episode-number">02</span>
+        </div>
+        <div class="episode-info">
+          <small>Culture & Lifestyle</small>
+          <h3>The Generation Edit</h3>
+          <p>Exploring the trends, conversations and experiences defining a generation.</p>
+          <a href="#contact" class="episode-link">COMING SOON ↗</a>
+        </div>
+      </article>
+
+      <article class="episode-card">
+        <div class="episode-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Creative workspace">
+          <span class="episode-number">03</span>
+        </div>
+        <div class="episode-info">
+          <small>Creativity</small>
+          <h3>Unfiltered Ideas</h3>
+          <p>Fresh thinking, ambitious minds and the courage to create differently.</p>
+          <a href="#contact" class="episode-link">COMING SOON ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+
+<section class="statement">
+  <div class="container">
+    <div class="section-label">MORE THAN A PODCAST</div>
+
+    <h2>
+      EVERY VOICE.<br>
+      EVERY STORY.<br>
+      <span>WORTH CAPTURING.</span>
+    </h2>
+
+    <p>
+      We believe the best conversations happen when people
+      feel free to express themselves. No unnecessary filters.
+      Just stories, ideas and real perspectives.
+    </p>
+
+    <a href="#contact" class="btn btn-primary">Be Part of the Story ↗</a>
+  </div>
+</section>
+
+<!-- VALUES -->
+
+<section id="values">
+  <div class="container">
+
+    <div class="section-label">03 / OUR SPACE</div>
+    <h2 class="section-title">WHAT WE'RE<br>ABOUT.</h2>
+
+    <div class="values-grid">
+
+      <div class="value-card">
+        <div class="value-icon">✳</div>
+        <h3>Real Conversations</h3>
+        <p>Honest discussions that encourage curiosity and different points of view.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">◉</div>
+        <h3>Creative Expression</h3>
+        <p>A platform where creativity, individuality and originality have room to grow.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">↗</div>
+        <h3>Fresh Perspectives</h3>
+        <p>New ideas, unexpected opinions and conversations that challenge the ordinary.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">◎</div>
+        <h3>Community</h3>
+        <p>Bringing people together through shared experiences and meaningful dialogue.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">✦</div>
+        <h3>Culture</h3>
+        <p>Exploring entertainment, lifestyle, trends and the things shaping our world.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">∞</div>
+        <h3>Possibilities</h3>
+        <p>Always open to new voices, collaborations and creative opportunities.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATE -->
+
+<section class="collaborate" id="contact">
+  <div class="container">
+    <div class="section-label">04 / GET INVOLVED</div>
+
+    <h2 class="section-title">
+      YOU HAVE A STORY.<br>
+      WE HAVE A MIC.
+    </h2>
+
+    <p>
+      Interested in being a guest, collaborating with us,
+      partnering with the platform or simply connecting?
+      We'd love to hear from you.
+    </p>
+
+    <a href="mailto:hello@capturecast.com" class="btn">
+      START A CONVERSATION ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div>
+        <a href="#" class="logo">CAPTURE<span>CAST.</span></a>
+        <p class="footer-description">
+          Conversations worth having.<br>
+          Stories worth telling.<br>
+          Ideas worth capturing.
+          <br><br>
+          A Capture Craft production.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#values">Our Space</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>CONNECT</h4>
+        <a href="#contact">Collaborations</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:hello@capturecast.com">Email Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>THE BRAND</h4>
+        <a href="#about">Capture Cast</a>
+        <a href="#about">Capture Craft</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 CAPTURE CAST. ALL RIGHTS RESERVED.</p>
+      <p>POWERED BY <span>CAPTURE CRAFT.</span></p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  menuBtn.textContent =
+    navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuBtn.textContent = '☰';
+  });
+});
+</script>
+
+</body>
+</html>
